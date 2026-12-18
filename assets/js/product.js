@@ -10,7 +10,7 @@ const I = {
 };
 
 const id = new URLSearchParams(location.search).get('id');
-const p = product(id) || PRODUCTS[0];
+const p = product(id) || PRODUCTS.find((x) => x.type === 'garment') || PRODUCTS[0];
 
 let ci = 0;
 let mi = 0;
