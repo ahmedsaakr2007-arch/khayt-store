@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>إتمام الأوردر — خيط</title>
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body class="has-sticky">
+<div data-hdr></div>
+<main>
+  <div class="doc"><h1>إتمام الأوردر</h1><p class="note">الدفع عند الاستلام. مش بنطلب كارت ولا دفع أونلاين.</p></div>
+
+  <form data-form style="padding:20px 18px 0" novalidate>
+    <div class="field"><label for="nm">الاسم بالكامل</label><input id="nm" name="name" autocomplete="name"><p class="err">اكتب الاسم بالكامل</p></div>
+    <div class="field"><label for="ph">رقم الموبايل</label><input id="ph" name="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"><p class="err">اكتب رقم موبايل مصري صحيح</p></div>
+    <div class="field"><label for="gv">المحافظة</label>
+      <select id="gv" name="gov">
+        <option value="">اختار المحافظة</option>
+        <option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>القليوبية</option>
+        <option>الدقهلية</option><option>الشرقية</option><option>المنوفية</option><option>الغربية</option>
+        <option>البحيرة</option><option>كفر الشيخ</option><option>دمياط</option><option>بورسعيد</option>
+        <option>الإسماعيلية</option><option>السويس</option><option>الفيوم</option><option>بني سويف</option>
+        <option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option>
+        <option>الأقصر</option><option>أسوان</option><option>البحر الأحمر</option><option>مطروح</option>
+        <option>شمال سيناء</option><option>جنوب سيناء</option><option>الوادي الجديد</option>
+      </select>
+      <p class="err">اختار المحافظة</p>
+    </div>
+    <div class="field"><label for="ad">العنوان بالتفصيل</label><textarea id="ad" name="address" placeholder="الشارع، رقم العمارة، الدور، علامة مميزة"></textarea><p class="err">اكتب العنوان بالتفصيل</p></div>
+    <div class="field"><label for="nt">ملاحظات (اختياري)</label><textarea id="nt" name="note"></textarea></div>
+
+    <div class="pay" style="margin:6px 0 18px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>
+      <div>الدفع عند الاستلام<small>بتدفع للمندوب لما الأوردر يوصل.</small></div>
+    </div>
+
+    <button class="btn" data-submit>أكّد الأوردر · <span data-sum></span></button>
+    <p class="note" style="margin-top:12px;text-align:center">بالضغط على تأكيد، أنت موافق على <a class="link" href="policies.html?tab=shipping">سياسة الشحن</a> و<a class="link" href="policies.html?tab=returns">الاسترجاع</a>.</p>
+  </form>
+
+  <div style="padding:24px 18px 0" data-lines></div>
+</main>
+<div data-ftr></div>
+<div class="toast" data-toast><span></span></div>
+<script type="module" src="assets/js/checkout.js"></script>
+</body>
+</html>

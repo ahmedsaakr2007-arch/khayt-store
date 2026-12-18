@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دليل المقاسات — خيط</title>
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div data-hdr></div>
+<main class="doc" data-doc></main>
+<div data-ftr></div>
+<div class="toast" data-toast><span></span></div>
+<script type="module">
+import { mount } from './assets/js/ui.js';
+import { SIZE_CHART } from './assets/js/data.js';
+mount('size');
+document.querySelector('[data-doc]').innerHTML = `
+  <h1>دليل المقاسات</h1>
+  <p class="note">القياسات بالسنتيمتر، ومقاسة على القطعة نفسها مش على الجسم.</p>
+  <table class="size">
+    <thead><tr>${SIZE_CHART[0].map((h) => `<th>${h}</th>`).join('')}</tr></thead>
+    <tbody>${SIZE_CHART.slice(1).map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
+  </table>
+  <h2>إزاي تقيس</h2>
+  <ul>
+    <li>الصدر: قيس حوالين أوسع جزء من صدرك، وإيدك مسدلة.</li>
+    <li>الطول: من أعلى الكتف لحد تحت، على طول الظهر.</li>
+    <li>الكتف: من عظمة الكتف لبرة عظمة الكتف التانية.</li>
+  </ul>
+  <h2>بين مقاسين؟</h2>
+  <p>خد الأصغر لو عايز القصّة تفضل مظبوطة، والأكبر لو بتحب الواسع. القصّات عندنا واسعة من الأساس.</p>
+  <h2>الشنط</h2>
+  <p>كل الشنط مقاس واحد، والأبعاد مكتوبة في صفحة كل شنطة بالسنتيمتر (الطول × العرض × العمق).</p>
+  <p style="margin-top:18px"><a class="link" href="shop.html">ارجع للمتجر</a></p>`;
+</script>
+</body>
+</html>
