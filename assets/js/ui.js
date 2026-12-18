@@ -1,5 +1,6 @@
 import { PRODUCTS, CATEGORIES } from './data.js';
 import { cart, favs, money, num, firstImage, totalStock, onChange } from './store.js';
+import { SHOP_WHATSAPP } from './whatsapp.js';
 
 const I = {
   menu: '<path d="M3 6h18M3 12h18M3 18h18"/>',
@@ -67,9 +68,9 @@ export function footer() {
   return `
   <footer class="foot">
     <div class="foot-contact">
-      <a href="https://wa.me/201000000000" target="_blank" rel="noopener">${svg(I.wa)}واتساب</a>
+      <a href="https://wa.me/${SHOP_WHATSAPP}" target="_blank" rel="noopener">${svg(I.wa)}واتساب</a>
       <a href="https://instagram.com" target="_blank" rel="noopener">${svg(I.ig)}إنستجرام</a>
-      <a href="tel:+201000000000">${svg(I.phone)}اتصل بينا</a>
+      <a href="tel:+${SHOP_WHATSAPP}">${svg(I.phone)}اتصل بينا</a>
     </div>
     <div class="foot-links">
       <a href="policies.html?tab=shipping">سياسة الشحن</a>
