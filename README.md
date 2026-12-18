@@ -4,6 +4,13 @@ A demo storefront for a fictional Egyptian bags-and-clothing label. Arabic RTL f
 
 The site is static HTML, CSS and ES modules with no build step. The catalogue lives in `assets/js/data.js`; the cart, favourites and the admin preview persist in `localStorage`.
 
+## Live
+
+- Storefront: https://ahmedsaakr2007-arch.github.io/khayt-store/
+- Admin: https://ahmedsaakr2007-arch.github.io/khayt-store/admin/
+
+Served by GitHub Pages from the `main` branch root, with `.nojekyll` so the asset folders are served as they are. On Pages the site runs on browser-local data; the Supabase path in `schema.sql` and `functions/` is the upgrade described below.
+
 ## Run it locally
 
 ```
