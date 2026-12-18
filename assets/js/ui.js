@@ -18,12 +18,14 @@ const I = {
 };
 export const svg = (p, cls = '') => `<svg viewBox="0 0 24 24" class="${cls}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 
+const DEBUG = new URLSearchParams(location.search).get('debug') === '1';
+
 const logo = `<a class="logo" href="index.html" aria-label="خيط">خيط<span class="thread"></span></a>`;
 
 export function header(active = '') {
   const n = cart.count();
   return `
-  <div class="announce"><b>نموذج تصميم</b> لمتجر خيالي · لا تُرسل أي طلبات حقيقية</div>
+  ${DEBUG ? '<div class="announce">design preview: the store is fictional and no order leaves this site</div>' : ''}
   <header class="hdr">
     <div class="side">
       <button class="icon" data-drawer aria-label="القائمة">${svg(I.menu)}</button>
@@ -75,7 +77,7 @@ export function footer() {
       <a href="policies.html?tab=privacy">الخصوصية</a>
       <a href="size-guide.html">دليل المقاسات</a>
     </div>
-    <p class="foot-note"><b>خيط</b> — شنط وملابس، مخيطين بكميات صغيرة. المتجر نموذج تصميم خيالي، والصور بترخيص يسمح بالاستخدام التجاري.</p>
+    <p class="foot-note"><b>خيط</b> — شنط وملابس، مخيطين بكميات صغيرة. الصور بترخيص يسمح بالاستخدام التجاري.</p>
   </footer>`;
 }
 
