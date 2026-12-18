@@ -80,7 +80,7 @@ function infoHTML() {
       <span>${num(p.rating.toFixed(1)).replace('.', '٫')}</span><i>· ${num(p.reviews)} تقييم</i>
     </div>
 
-    <div class="price"><b>${money(p.price)}</b>${p.compare ? `<s>${money(p.compare, false)}</s><em>−${num(off)}٪</em>` : ''}</div>
+    <div class="price"><b>${money(p.price)}</b>${p.compare ? `<s>${money(p.compare)}</s><em>−${num(off)}٪</em>` : ''}</div>
     <p class="vat">شامل الضريبة</p>
 
     <div class="opt">

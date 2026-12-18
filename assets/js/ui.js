@@ -198,7 +198,7 @@ export function card(p) {
       <button class="fav ${favs.has(p.id) ? 'on' : ''}" data-fav="${p.id}" aria-label="المفضلة">${svg(I.heart)}</button>
     </div>
     <h3>${p.name}</h3>
-    <p class="pr">${money(p.price)}${p.compare ? `<s>${money(p.compare, false)}</s>` : ''}</p>
+    <p class="pr">${money(p.price)}${p.compare ? `<s>${money(p.compare)}</s>` : ''}</p>
     <div class="sw">${sw}</div>
   </a>`;
 }
