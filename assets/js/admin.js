@@ -84,7 +84,7 @@ function stats() {
 
 function ordersList(limit) {
   const list = limit ? S.orders.slice(0, limit) : S.orders;
-  if (!list.length) return '<div class="empty">مفيش أوردرات لسه</div>';
+  if (!list.length) return '<div class="empty">مفيش أوردرات لسه. الأوردرات الجديدة هتظهر هنا.</div>';
   return list.map((o) => `
     <div class="row">
       <div style="width:46px;height:46px;border-radius:50%;background:var(--bone);display:grid;place-items:center;font-size:12px;font-weight:600">${o.name.slice(0, 1)}</div>
