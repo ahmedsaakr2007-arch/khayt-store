@@ -11,7 +11,6 @@ const I = {
   mute: '<path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.4"/><circle cx="17" cy="16" r="2.4"/><path d="M3 3l18 18"/>',
   check: '<path d="m4 12 5 5L20 6"/>',
   truck: '<path d="M3 8h11v9H3zM14 11h4l3 3v3h-7z"/><circle cx="7" cy="18.5" r="1.6"/><circle cx="17.5" cy="18.5" r="1.6"/>',
-  card: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/>',
   ret: '<path d="M4 9h10a5 5 0 0 1 0 10H8"/><path d="m8 5-4 4 4 4"/>'
 };
 export const svg = (p, cls = '') => `<svg viewBox="0 0 24 24" class="${cls}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
@@ -211,7 +210,6 @@ export function bindCards(root = document) {
 export function promiseList() {
   return `<ul class="promise">
     <li>${svg(I.truck)}<span><b>شحن 2–4 أيام</b> لكل المحافظات</span></li>
-    <li>${svg(I.card)}<span><b>الدفع عند الاستلام</b> متاح</span></li>
     <li>${svg(I.ret)}<span><b>استبدال أو استرجاع</b> خلال 14 يوم</span></li>
   </ul>`;
 }
