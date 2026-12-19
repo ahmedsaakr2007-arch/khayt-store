@@ -18,7 +18,6 @@ export function orderText(o) {
     ...items,
     '',
     `الشحن: ${o.shipping ? money(o.shipping) : 'مجاني'}`,
-    `الإجمالي: ${money(o.total)}`,
-    'الدفع عند الاستلام'
+    `الإجمالي: ${money(o.total)}`
   ].join('\n');
 }
