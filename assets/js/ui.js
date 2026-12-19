@@ -1,15 +1,12 @@
 import { PRODUCTS, CATEGORIES } from './data.js';
 import { cart, favs, money, num, firstImage, totalStock, onChange } from './store.js';
-import { SHOP_WHATSAPP } from './whatsapp.js';
 
 const I = {
   menu: '<path d="M3 6h18M3 12h18M3 18h18"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
   heart: '<path d="M12 20s-7.5-4.6-7.5-9.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 3c0 4.8-7.5 9.4-7.5 9.4Z"/>',
   bag: '<path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
-  wa: '<path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.6Z"/><path d="M9 8.4c-.3 0-.7.1-.9.4-.3.3-.6.8-.6 1.4 0 1.9 1.8 4 3.7 4.6 1 .3 1.6.2 2-.2.3-.3.5-.7.4-1l-.9-.6c-.2-.1-.4 0-.5.1l-.4.5c-.1.2-.3.2-.5.1-1-.5-1.9-1.4-2.3-2.3-.1-.2 0-.4.1-.5l.4-.4c.1-.2.2-.3.1-.5l-.5-1.2c0-.2-.1-.2-.2-.2H9Z"/>',
   ig: '<rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r=".9" fill="currentColor" stroke="none"/>',
-  phone: '<path d="M5 4h4l1.6 4-2 1.4a11 11 0 0 0 6 6l1.4-2 4 1.6v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z"/>',
   music: '<path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.4"/><circle cx="17" cy="16" r="2.4"/>',
   mute: '<path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.4"/><circle cx="17" cy="16" r="2.4"/><path d="M3 3l18 18"/>',
   check: '<path d="m4 12 5 5L20 6"/>',
@@ -67,18 +64,14 @@ export function header(active = '') {
 export function footer() {
   return `
   <footer class="foot">
-    <div class="foot-contact">
-      <a href="https://wa.me/${SHOP_WHATSAPP}" target="_blank" rel="noopener">${svg(I.wa)}واتساب</a>
-      <a href="https://instagram.com" target="_blank" rel="noopener">${svg(I.ig)}إنستجرام</a>
-      <a href="tel:+${SHOP_WHATSAPP}">${svg(I.phone)}اتصل بينا</a>
-    </div>
     <div class="foot-links">
       <a href="policies.html?tab=shipping">سياسة الشحن</a>
       <a href="policies.html?tab=returns">الاسترجاع والاستبدال</a>
       <a href="policies.html?tab=privacy">الخصوصية</a>
       <a href="size-guide.html">دليل المقاسات</a>
     </div>
-    <p class="foot-note"><b>خيط</b> — شنط وملابس، مخيطين بكميات صغيرة. الصور بترخيص يسمح بالاستخدام التجاري.</p>
+    <p class="foot-note">الصفحة دي نموذج تصميم: البراند مش حقيقي، ومفيش أوردر أو دفع بيتم.</p>
+    <p class="foot-note sub"><b>خيط</b> — شنط وملابس، مخيطين بكميات صغيرة. الصور بترخيص يسمح بالاستخدام التجاري.</p>
   </footer>`;
 }
 

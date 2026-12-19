@@ -3,56 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>أبعت الأوردر — خيط</title>
+<title>نص الأوردر — خيط</title>
 <link rel="icon" href="favicon.svg"><link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/css/app.css">
 </head>
 <body>
 <div data-hdr></div>
-<main class="thanks">
-  <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.6Z"/></svg></div>
-  <h1>الأوردر جاهز على واتساب</h1>
-  <p data-msg>افتح المحادثة وابعت الرسالة اللي جوه، وهنرد عليك نأكد الأوردر والموعد.</p>
-  <div style="max-width:320px;margin:22px auto 0" data-sum></div>
-  <div style="display:grid;gap:9px;margin-top:26px">
-    <a class="btn" data-open target="_blank" rel="noopener">افتح واتساب وابعت الأوردر</a>
-    <button class="btn ghost" data-copy>انسخ الأوردر</button>
-    <a class="btn ghost" href="shop.html">كمّل تسوق</a>
+<main class="doc">
+  <h1>نص الأوردر</h1>
+  <p class="note">ده نص أوردر جاهز بالقطع والمقاسات والإجمالي، وتقدر تنسخه من هنا. الصفحة دي نموذج تصميم، ومفيش أوردر بيتبعت ولا دفع بيتم.</p>
+  <div data-body style="margin-top:16px">
+    <pre class="ordertext" data-noloc data-text></pre>
+    <button class="btn" data-copy style="margin-top:12px">انسخ النص</button>
+    <a class="btn ghost" href="shop.html" style="margin-top:9px">كمّل تسوق</a>
   </div>
-  <p class="note" style="margin-top:20px">لو المحادثة مفتحتش، اضغط «افتح واتساب» تاني، أو كلّمنا على <a class="link" data-tel>الرقم ده</a>.</p>
 </main>
 <div data-ftr></div>
 <div class="toast" data-toast><span></span></div>
 <script type="module">
 import { mount, toast } from './assets/js/ui.js';
-import { money, num } from './assets/js/store.js';
-import { orderText, waLink, SHOP_WHATSAPP } from './assets/js/whatsapp.js';
+import { orderText } from './assets/js/order-text.js';
 mount('');
 const raw = sessionStorage.getItem('khayt.order');
-const open = document.querySelector('[data-open]');
-const sum = document.querySelector('[data-sum]');
-document.querySelector('[data-tel]').href = 'tel:+' + SHOP_WHATSAPP;
+const body = document.querySelector('[data-body]');
 if (raw) {
-  const o = JSON.parse(raw);
-  const text = orderText(o);
-  open.href = waLink(text);
-  sum.innerHTML = o.items.map((l) => `
-      <div class="totals"><span>${l.name} · ${l.color} · ${l.size} × ${num(l.qty)}</span><span>${money(l.sum)}</span></div>`).join('') + `
-    <div class="totals"><span>الشحن</span><span>${o.shipping ? money(o.shipping) : 'مجاني'}</span></div>
-    <div class="totals big"><span>الإجمالي</span><span>${money(o.total)}</span></div>`;
+  const text = orderText(JSON.parse(raw));
+  document.querySelector('[data-text]').textContent = text;
   document.querySelector('[data-copy]').addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(text);
-      toast('اتنسخ الأوردر');
+      toast('اتنسخ النص');
     } catch {
       toast('مش قادر أنسخ، اختار النص بإيدك');
     }
   });
 } else {
-  document.querySelector('[data-msg]').textContent = 'مفيش أوردر في الصفحة دي.';
-  sum.innerHTML = '<p class="note">لو وصلت هنا من غير ما تعمل أوردر، ارجع للسلة.</p>';
-  open.remove();
-  document.querySelector('[data-copy]').remove();
+  body.innerHTML = '<p class="note">مفيش أوردر في الصفحة دي. لو وصلت هنا من غير ما تعمل أوردر، ارجع للسلة.</p><a class="btn ghost" href="cart.html" style="margin-top:12px">السلة</a>';
 }
 </script>
 </body>

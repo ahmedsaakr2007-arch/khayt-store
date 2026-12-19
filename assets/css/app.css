@@ -76,10 +76,11 @@ input,select,textarea{font:inherit;color:inherit}
 .foot-contact{display:flex;gap:10px}
 .foot-contact a{flex:1;height:46px;border:1px solid rgba(244,242,238,.22);border-radius:3px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:12px;color:#F4F2EE}
 .foot-contact svg{width:16px;height:16px;stroke:#F4F2EE;fill:none;stroke-width:1.5}
-.foot-links{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px;font-size:11.5px;color:#ADA8A0}
+.foot-links{display:flex;flex-wrap:wrap;gap:16px;font-size:11.5px;color:#ADA8A0}
 .foot-links a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(150,146,140,.4)}
 .foot-note{margin-top:16px;font-size:10.5px;line-height:1.7;color:#8E8A84;border-top:1px solid rgba(244,242,238,.14);padding-top:14px}
 .foot-note b{color:#B4AFA7;font-weight:500}
+.foot-note.sub{border-top:0;padding-top:6px;margin-top:0}
 
 .sticky{position:fixed;bottom:0;right:0;left:0;z-index:35;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:11px 16px 14px}
 .sticky .p{flex:1}
@@ -254,6 +255,7 @@ input,select,textarea{font:inherit;color:inherit}
 .thanks .ord{display:inline-block;margin-top:16px;font-size:12px;color:var(--muted);border:1px solid var(--line);padding:6px 12px;border-radius:3px}
 
 .doc{padding:22px var(--pad) 0}
+.ordertext{white-space:pre-wrap;font-family:var(--sans);font-size:13px;line-height:1.95;color:var(--ink);background:var(--bone);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px;text-align:right}
 .doc h1{font-family:var(--display);font-size:22px;font-weight:600;margin-bottom:6px}
 .doc h2{font-family:var(--display);font-size:15px;font-weight:600;margin:24px 0 8px}
 .doc p,.doc li{font-size:13px;color:var(--ink-2);line-height:1.9}

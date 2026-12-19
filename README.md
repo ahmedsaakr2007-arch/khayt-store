@@ -29,11 +29,11 @@ shop.html           grid with search, category chips, size/colour/price filters
 product.html        one template, two field sets: garment shows the size guide, bag shows dimensions and material
 cart.html           cart with quantity, shipping threshold, subtotal
 checkout.html       name, phone, governorate, address, notes, cash on delivery
-thanks.html         order handoff: opens the order as a WhatsApp message
+thanks.html         the finished order as text the visitor can copy
 policies.html       shipping, returns, privacy
 size-guide.html     measurement chart
 admin/              login, stats, products, orders
-assets/js/          data, store, whatsapp, ui, one module per page
+assets/js/          data, store, order-text, ui, one module per page
 assets/css/         app.css, admin.css
 assets/img|video|audio|fonts
 functions/api/      Pages Functions: order, visit
@@ -42,9 +42,7 @@ schema.sql          Supabase schema, RLS policies, place_order()
 
 ## Orders
 
-The order button does not post to a server. It builds the order as an Arabic message, opens it in WhatsApp on the shop's number with the items, sizes, quantities, shipping and total already written, and then shows a page with the same message, a copy button and the link again in case the new tab was blocked. Nothing is sent until the visitor presses send in WhatsApp, and nothing is stored anywhere.
-
-The shop's number lives in one place: `assets/js/whatsapp.js`, `SHOP_WHATSAPP`, in international form without a plus sign. It is `200000000000` until the shop supplies its own. Every link that points at the shop, in the header, footer, product page and handoff page, reads it from there. The product page's share button uses WhatsApp's share sheet with no number, which is what sharing a product needs.
+The order button does not post to a server and does not message anyone. It checks the fields, builds the order as Arabic text with the items, sizes, quantities, shipping and total, and shows it on the next page with a copy button. Nothing is sent, and the cart is the only state the browser keeps.
 
 `functions/api/order.js`, `functions/api/visit.js` and `schema.sql` are the server path for when a database exists. The storefront does not call them today.
 
@@ -82,4 +80,4 @@ The shop's number lives in one place: `assets/js/whatsapp.js`, `SHOP_WHATSAPP`, 
 
 ## Demo
 
-The brand, the products, the prices and the orders are invented. Cash on delivery is simulated: an order becomes a WhatsApp message the visitor sends themselves, and no request reaches a server. Do not enter a real person's details. The statement of what this build is sits behind `?debug=1` on any page.
+The brand, the products, the prices and the orders are invented, and one line in the footer says so on every page. Cash on delivery is simulated: the order is built as text the visitor can copy, and no request reaches a server. Do not enter a real person's details. The longer statement of what this build is sits behind `?debug=1` on any page.

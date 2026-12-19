@@ -1,6 +1,5 @@
 import { mount, toast } from './ui.js';
 import { cart, money, num } from './store.js';
-import { orderText, waLink } from './whatsapp.js';
 
 mount('');
 
@@ -44,10 +43,8 @@ form.querySelectorAll('input,select,textarea').forEach((el) => {
   el.addEventListener('input', () => { if (el.closest('.field').classList.contains('bad')) check(el); });
 });
 
-let sending = false;
 form.addEventListener('submit', (e) => {
   e.preventDefault();
-  if (sending) return;
   const fields = [...form.querySelectorAll('input,select,textarea')];
   const ok = fields.map(check).every(Boolean);
   if (!ok) {
@@ -69,13 +66,7 @@ form.addEventListener('submit', (e) => {
     total: cart.total()
   };
 
-  sending = true;
-  const btn = form.querySelector('[data-submit]');
-  btn.disabled = true;
-  btn.textContent = 'بنفتح واتساب…';
-
   sessionStorage.setItem('khayt.order', JSON.stringify(payload));
-  window.open(waLink(orderText(payload)), '_blank', 'noopener');
   cart.clear();
   location.href = 'thanks.html';
 });
