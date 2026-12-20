@@ -289,3 +289,8 @@ a.logo{padding-top:8px;padding-bottom:8px}
 .foot,.foot p,.foot div,.foot span,.foot a{font-size:14px}
 .foot-links{font-size:14px}
 .editorial .cap{font-size:14px}
+
+/* The labels the last pass missed: the drop kicker, the strip, product names. */
+.hero .copy p.kick,.hero p.kick{font-size:14px}
+.marquee span{font-size:14px}
+.card h3{font-size:14px}
