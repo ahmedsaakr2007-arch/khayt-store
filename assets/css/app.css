@@ -283,3 +283,9 @@ a.logo{padding-top:8px;padding-bottom:8px}
 .section-head a{display:inline-flex;align-items:center;min-height:44px}
 .card .fav::after{content:"";position:absolute;inset:-8px;border-radius:50%}
 .foot-links a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+
+/* Body copy at 14px: hero, footer, the drop label. The cart badge stays a marker. */
+.hero p,.hero .eyebrow,.eyebrow{font-size:14px}
+.foot,.foot p,.foot div,.foot span,.foot a{font-size:14px}
+.foot-links{font-size:14px}
+.editorial .cap{font-size:14px}
