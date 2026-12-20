@@ -1,3 +1,4 @@
+import { api } from './api.js';
 import { mount, toast } from './ui.js';
 import { cart, money, num } from './store.js';
 
@@ -43,7 +44,25 @@ form.querySelectorAll('input,select,textarea').forEach((el) => {
   el.addEventListener('input', () => { if (el.closest('.field').classList.contains('bad')) check(el); });
 });
 
-form.addEventListener('submit', (e) => {
+async function sendToServer(payload) {
+  const r = await fetch('/api/order', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      name: payload.name,
+      phone: payload.phone,
+      gov: payload.gov,
+      address: payload.address,
+      note: payload.note,
+      items: cart.detailed().map((l) => ({ id: l.pid, color: l.cid, size: l.size, qty: l.qty }))
+    })
+  });
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(body.error || 'order_failed');
+  return body;
+}
+
+form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const fields = [...form.querySelectorAll('input,select,textarea')];
   const ok = fields.map(check).every(Boolean);
@@ -65,6 +84,21 @@ form.addEventListener('submit', (e) => {
     shipping: cart.shipping(),
     total: cart.total()
   };
+
+  if (api.mode === 'supabase') {
+    const btn = form.querySelector('button[type="submit"], button.btn');
+    if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = 'بيتبعت...'; }
+    try {
+      const sent = await sendToServer(payload);
+      sessionStorage.setItem('khayt.order', JSON.stringify({ ...payload, number: sent.number, server: true }));
+      cart.clear();
+      location.href = 'thanks.html';
+    } catch (err) {
+      toast('مش قادر أبعت الأوردر دلوقتي، جرّب تاني');
+      if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label || btn.textContent; }
+    }
+    return;
+  }
 
   sessionStorage.setItem('khayt.order', JSON.stringify(payload));
   cart.clear();
