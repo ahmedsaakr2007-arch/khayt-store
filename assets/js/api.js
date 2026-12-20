@@ -53,7 +53,10 @@ async function rest(path, opts = {}) {
       ...(opts.headers || {})
     }
   });
-  if (!r.ok) throw new Error((await r.text()) || r.statusText);
+  if (!r.ok) {
+    console.error(await r.text());
+    throw new Error('request_failed');
+  }
   return r.status === 204 ? null : r.json();
 }
 
