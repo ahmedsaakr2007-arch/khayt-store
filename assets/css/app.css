@@ -276,3 +276,10 @@ table.size th{background:var(--bone);font-weight:600;font-size:11.5px}
 .badge{font-size:11px;line-height:16px;min-width:16px;height:16px;padding:0 4px;top:-2px;left:-4px}
 .cats a{font-size:14px}
 .section-head a{font-size:14px}
+
+/* Second pass: the rest of the small targets and labels. */
+.fopts a,.fopt{font-size:14px}
+a.logo{padding-top:8px;padding-bottom:8px}
+.section-head a{display:inline-flex;align-items:center;min-height:44px}
+.card .fav::after{content:"";position:absolute;inset:-8px;border-radius:50%}
+.foot-links a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
