@@ -6,6 +6,8 @@ const app = document.querySelector('[data-app]');
 const DEBUG = new URLSearchParams(location.search).get('debug') === '1';
 
 const fix = (u) => (u && !/^(https?:|data:|\.\.\/|\/)/.test(u) ? '../' + u : u);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const tel = (v) => String(v ?? '').replace(/[^0-9+]/g, '');
 
 const S = { user: null, tab: 'home', products: [], orders: [], visits: null, editing: null };
 
@@ -17,23 +19,28 @@ const I = {
 const svg = (p) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 
 function login() {
+  const real = api.mode !== 'local';
   app.innerHTML = `
   <div class="login">
     <div class="adm-hdr" style="border:0;margin:0;padding:0 0 26px">
       <span class="logo" style="font-size:24px">خيط<span class="thread"></span></span>
       <span class="t">لوحة التحكم</span>
     </div>
-    ${DEBUG && api.mode === 'local' ? '<div class="banner">local preview mode: data lives in this browser only.</div>' : ''}
-    <h1>دخول الأدمن</h1>
-    <p>الإيميل والباسورد بتوع الأدمن بس. مفيش تسجيل جديد من هنا.</p>
-    <form data-login>
+    ${real ? '<h1>دخول الأدمن</h1><p>الإيميل والباسورد بتوع الأدمن بس. مفيش تسجيل جديد من هنا.</p>' : '<h1>معاينة لوحة التحكم</h1><p>دي معاينة تصميم، مش متوصلة بأي قاعدة بيانات ومفيش تسجيل دخول حقيقي. اللي بيتحفظ هنا بيتحفظ في المتصفح ده بس، ومفيش أوردرات بتوصل من الموقع.</p><button class="btn" style="height:46px;font-size:14px" data-preview>افتح المعاينة</button>'}
+    ${real ? `
+      <form data-login>
       <div class="f"><label>الإيميل</label><input type="email" name="email" autocomplete="username" required></div>
       <div class="f"><label>الباسورد</label><input type="password" name="password" autocomplete="current-password" required></div>
       <button class="btn" style="height:46px;font-size:14px">دخول</button>
       <p class="err" style="color:var(--thread);font-size:11.5px;margin-top:10px" data-err hidden></p>
-    </form>
+      </form>
+    ` : ''}
   </div>`;
-  app.querySelector('[data-login]').addEventListener('submit', async (e) => {
+  app.querySelector('[data-preview]')?.addEventListener('click', async () => {
+    S.user = { email: 'preview' };
+    await load();
+  });
+  app.querySelector('[data-login]')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const f = e.target;
     try {
@@ -56,7 +63,7 @@ async function load() {
 function shell(content) {
   return `
   <div class="adm-hdr">
-    <span class="t">لوحة التحكم<small>${S.user?.email || ''}</small></span>
+    <span class="t">لوحة التحكم<small>${api.mode === 'local' ? 'معاينة' : esc(S.user?.email || '')}</small></span>
     <button data-logout>خروج</button>
   </div>
   <div class="tabs2">
@@ -87,16 +94,16 @@ function ordersList(limit) {
   if (!list.length) return '<div class="empty">مفيش أوردرات لسه. الأوردرات الجديدة هتظهر هنا.</div>';
   return list.map((o) => `
     <div class="row">
-      <div style="width:46px;height:46px;border-radius:50%;background:var(--bone);display:grid;place-items:center;font-size:12px;font-weight:600">${o.name.slice(0, 1)}</div>
+      <div style="width:46px;height:46px;border-radius:50%;background:var(--bone);display:grid;place-items:center;font-size:12px;font-weight:600">${esc(String(o.name || '?').slice(0, 1))}</div>
       <div>
-        <div class="nm">${o.name}</div>
-        <div class="mt"><span dir="ltr" class="ltr">${o.number}</span> · ${money(o.total)} · ${o.gov}</div>
-        <div class="mt"><span dir="ltr" class="ltr">${o.phone}</span></div>
+        <div class="nm">${esc(o.name)}</div>
+        <div class="mt"><span dir="ltr" class="ltr">${esc(o.number)}</span> · ${money(o.total)} · ${esc(o.gov)}</div>
+        <div class="mt"><span dir="ltr" class="ltr">${esc(o.phone)}</span></div>
         <span class="st ${o.status === 'new' ? 'new' : 'done'}">${o.status === 'new' ? 'جديد' : 'تم التنفيذ'}</span>
       </div>
       <div class="acts">
-        <a class="call" href="tel:${o.phone}" aria-label="اتصل">${svg(I.phone)}</a>
-        <button data-order="${o.number}" aria-label="${o.status === 'new' ? 'علّم كمنفّذ' : 'رجّع كجديد'}">${o.status === 'new' ? '✓' : '↺'}</button>
+        <a class="call" href="tel:${tel(o.phone)}" aria-label="اتصل">${svg(I.phone)}</a>
+        <button data-order="${esc(o.number)}" aria-label="${o.status === 'new' ? 'علّم كمنفّذ' : 'رجّع كجديد'}">${o.status === 'new' ? '✓' : '↺'}</button>
       </div>
     </div>`).join('');
 }
@@ -105,14 +112,14 @@ function productsList() {
   if (!S.products.length) return '<div class="empty">مفيش منتجات</div>';
   return S.products.map((p) => `
     <div class="row">
-      <img src="${fix(p.colors?.[0]?.media?.[0]?.src || p.colors?.[0]?.media?.[0]?.url || '')}" alt="">
+      <img src="${esc(fix(p.colors?.[0]?.media?.[0]?.src || p.colors?.[0]?.media?.[0]?.url || ''))}" alt="">
       <div>
-        <div class="nm">${p.name}</div>
-        <div class="mt">${p.kind} · ${money(p.price)} · ${num((p.sizes || []).reduce((a, s) => a + (+s.qty || 0), 0))} في المخزون</div>
+        <div class="nm">${esc(p.name)}</div>
+        <div class="mt">${esc(p.kind)} · ${money(p.price)} · ${num((p.sizes || []).reduce((a, s) => a + (+s.qty || 0), 0))} في المخزون</div>
       </div>
       <div class="acts">
-        <button data-edit="${p.id}" aria-label="تعديل">${svg(I.edit)}</button>
-        <button data-del="${p.id}" aria-label="حذف">${svg(I.trash)}</button>
+        <button data-edit="${esc(p.id)}" aria-label="تعديل">${svg(I.edit)}</button>
+        <button data-del="${esc(p.id)}" aria-label="حذف">${svg(I.trash)}</button>
       </div>
     </div>`).join('');
 }
@@ -157,19 +164,19 @@ function openEditor(p) {
   <div class="scrim" data-x></div>
   <div class="box">
     <h2>${isNew ? 'منتج جديد' : 'تعديل المنتج'}</h2>
-    <div class="f"><label>اسم المنتج</label><input data-f="name" value="${draft.name}"></div>
+    <div class="f"><label>اسم المنتج</label><input data-f="name" value="${esc(draft.name)}"></div>
     <div class="f2">
       <div class="f"><label>النوع</label><select data-f="cat">
         <option value="bags" ${draft.cat === 'bags' ? 'selected' : ''}>شنط</option>
         <option value="clothing" ${draft.cat === 'clothing' ? 'selected' : ''}>ملابس</option>
       </select></div>
-      <div class="f"><label>الشارة</label><input data-f="badge" value="${draft.badge}" placeholder="جديد / دفعة ٠٣"></div>
+      <div class="f"><label>الشارة</label><input data-f="badge" value="${esc(draft.badge)}" placeholder="جديد / دفعة ٠٣"></div>
     </div>
     <div class="f2">
       <div class="f"><label>السعر</label><input dir="ltr" inputmode="numeric" data-f="price" type="number" value="${draft.price}"></div>
       <div class="f"><label>قبل الخصم</label><input dir="ltr" inputmode="numeric" data-f="compare" type="number" value="${draft.compare}"></div>
     </div>
-    <div class="f"><label>وصف قصير</label><input data-f="blurb" value="${draft.blurb}"></div>
+    <div class="f"><label>وصف قصير</label><input data-f="blurb" value="${esc(draft.blurb)}"></div>
 
     <h2 style="margin-top:18px">الألوان والصور</h2>
     <div data-colors></div>
@@ -186,18 +193,18 @@ function openEditor(p) {
     el.querySelector('[data-colors]').innerHTML = draft.colors.map((c, i) => `
       <div style="border:1px solid var(--line);border-radius:4px;padding:10px;margin-bottom:10px;background:#fff">
         <div class="f2">
-          <div class="f"><label>اللون</label><input data-c="${i}" data-k="name" value="${c.name}"></div>
-          <div class="f"><label>الكود</label><input dir="ltr" inputmode="text" data-c="${i}" data-k="hex" value="${c.hex}"></div>
+          <div class="f"><label>اللون</label><input data-c="${i}" data-k="name" value="${esc(c.name)}"></div>
+          <div class="f"><label>الكود</label><input dir="ltr" inputmode="text" data-c="${i}" data-k="hex" value="${esc(c.hex)}"></div>
         </div>
         <div class="media">
-          ${c.media.map((m, j) => `<div class="m">${m.t === 'vid' ? `<video src="${m.src}" muted></video>` : `<img src="${m.src}" alt="">`}<button class="x" data-rmmedia="${i}|${j}">×</button></div>`).join('')}
+          ${c.media.map((m, j) => `<div class="m">${m.t === 'vid' ? `<video src="${esc(m.src)}" muted></video>` : `<img src="${esc(m.src)}" alt="">`}<button class="x" data-rmmedia="${i}|${j}">×</button></div>`).join('')}
           <button class="add" data-addmedia="${i}">+</button>
         </div>
       </div>`).join('');
   };
   const drawSizes = () => {
     el.querySelector('[data-sizes]').innerHTML = draft.sizes.map((s, i) => `
-      <div class="s"><span>${s.label}</span><input type="number" min="0" value="${s.qty}" data-s="${i}"></div>`).join('');
+      <div class="s"><span>${esc(s.label)}</span><input type="number" min="0" value="${+s.qty || 0}" data-s="${i}"></div>`).join('');
   };
   drawColors(); drawSizes();
 
