@@ -268,3 +268,11 @@ input,select,textarea{font:inherit;color:inherit}
 table.size{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px}
 table.size th,table.size td{border:1px solid var(--line);padding:9px 8px;text-align:center}
 table.size th{background:var(--bone);font-weight:600;font-size:11.5px}
+
+/* Touch and legibility floor: 44px hit areas, 14px labels. */
+.icon{width:44px;height:44px;margin:-10px}
+.icon svg{width:21px;height:21px}
+.hdr .side{gap:6px}
+.badge{font-size:11px;line-height:16px;min-width:16px;height:16px;padding:0 4px;top:-2px;left:-4px}
+.cats a{font-size:14px}
+.section-head a{font-size:14px}
