@@ -9,6 +9,7 @@ export function orderText(o) {
     `المحافظة: ${o.gov}`,
     `العنوان: ${o.address}`
   ];
+  if (o.number) head.push(`رقم الأوردر: ${o.number}`);
   if (o.note) head.push(`ملاحظات: ${o.note}`);
   const items = o.items.map((l) => `• ${l.name} · ${l.color} · ${l.size} × ${num(l.qty)}`);
   return [
