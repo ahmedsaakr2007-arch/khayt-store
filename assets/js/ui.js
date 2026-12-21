@@ -1,5 +1,5 @@
 import { PRODUCTS, CATEGORIES } from './data.js';
-import { cart, favs, money, num, firstImage, totalStock, onChange } from './store.js';
+import { cart, favs, moneyMarkup, discountMarkup, num, firstImage, totalStock, onChange } from './store.js';
 
 const I = {
   menu: '<path d="M3 6h18M3 12h18M3 18h18"/>',
@@ -187,11 +187,11 @@ export function card(p) {
     <div class="ph">
       <img src="${firstImage(p)}" alt="${p.name}" loading="lazy">
       <span class="kind">${p.kind}</span>
-      ${off ? `<span class="sale">−${num(off)}٪</span>` : ''}
+      ${off ? `<bdi class="sale discount" dir="rtl">${discountMarkup(off)}</bdi>` : ''}
       <button class="fav ${favs.has(p.id) ? 'on' : ''}" data-fav="${p.id}" aria-label="المفضلة">${svg(I.heart)}</button>
     </div>
     <h3>${p.name}</h3>
-    <p class="pr">${money(p.price)}</p>
+    <p class="pr">${moneyMarkup(p.price)}</p>
     <div class="sw">${sw}</div>
   </a>`;
 }

@@ -15,6 +15,15 @@ export const money = (n, cur = true) => {
 };
 
 export const num = (n) => String(n).replace(/[0-9]/g, (d) => String.fromCharCode(0x660 + (+d)));
+
+export const moneyMarkup = (n, cur = true) => {
+  const amount = money(n, false);
+  return cur
+    ? `<span class="money" dir="rtl"><bdi class="money-amount" dir="ltr">${amount}</bdi><bdi class="money-currency" dir="rtl">ج.م</bdi></span>`
+    : `<bdi class="money" dir="ltr">${amount}</bdi>`;
+};
+
+export const discountMarkup = (n) => `<span>${num(n)}</span><span>٪</span><span>-</span>`;
 export const dec = (n) => String(n).replace('.', DEC).replace(/[0-9]/g, (d) => String.fromCharCode(0x660 + (+d)));
 
 const read = (k, d) => {

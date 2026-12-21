@@ -1,5 +1,5 @@
 import { mount, toast } from './ui.js';
-import { cart, money, num, onChange } from './store.js';
+import { cart, moneyMarkup, num, onChange } from './store.js';
 
 mount('');
 
@@ -26,20 +26,20 @@ function render() {
               <span>${num(l.qty)}</span>
               <button data-q="-" data-k="${l.pid}|${l.cid}|${l.size}" aria-label="تقليل">−</button>
             </div>
-            <span class="pr">${money(l.sum)}</span>
+            <span class="pr">${moneyMarkup(l.sum)}</span>
           </div>
           <button class="rm" data-rm="${l.pid}|${l.cid}|${l.size}">شيل من السلة</button>
         </div>
       </div>`).join('')}
     <div style="margin-top:22px">
-      <div class="totals"><span>المجموع</span><span>${money(cart.subtotal())}</span></div>
-      <div class="totals"><span>الشحن</span><span>${cart.shipping() ? money(cart.shipping()) : 'مجاني'}</span></div>
-      <div class="totals big"><span>الإجمالي</span><span>${money(cart.total())}</span></div>
+      <div class="totals"><span>المجموع</span><span>${moneyMarkup(cart.subtotal())}</span></div>
+      <div class="totals"><span>الشحن</span><span>${cart.shipping() ? moneyMarkup(cart.shipping()) : 'مجاني'}</span></div>
+      <div class="totals big"><span>الإجمالي</span><span>${moneyMarkup(cart.total())}</span></div>
       <p class="note" style="margin-top:10px">الشحن مجاني على الأوردرات اللي فوق 2000 جنيه. الدفع عند الاستلام.</p>
     </div>`;
 
   bar.hidden = false;
-  bar.querySelector('[data-total]').textContent = money(cart.total());
+  bar.querySelector('[data-total]').innerHTML = moneyMarkup(cart.total());
   bar.querySelector('[data-ship]').textContent = `${num(cart.count())} قطع · الدفع عند الاستلام`;
 
   root.querySelectorAll('[data-q]').forEach((b) => b.addEventListener('click', () => {

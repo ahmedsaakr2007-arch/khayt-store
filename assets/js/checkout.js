@@ -1,6 +1,6 @@
 import { api } from './api.js';
 import { mount, toast } from './ui.js';
-import { cart, money, num } from './store.js';
+import { cart, moneyMarkup, num } from './store.js';
 
 mount('');
 
@@ -12,13 +12,13 @@ if (!cart.count()) {
   location.replace('cart.html');
 }
 
-sumEl.textContent = money(cart.total());
+sumEl.innerHTML = moneyMarkup(cart.total());
 linesEl.innerHTML = `
   <h2 style="font-family:var(--display);font-size:15px;margin-bottom:10px">ملخص الأوردر</h2>
   ${cart.detailed().map((l) => `
-    <div class="totals"><span>${l.p.name} · ${l.c.name} · ${l.size} × ${num(l.qty)}</span><span>${money(l.sum)}</span></div>`).join('')}
-  <div class="totals"><span>الشحن</span><span>${cart.shipping() ? money(cart.shipping()) : 'مجاني'}</span></div>
-  <div class="totals big"><span>الإجمالي</span><span>${money(cart.total())}</span></div>`;
+    <div class="totals"><span>${l.p.name} · ${l.c.name} · ${l.size} × ${num(l.qty)}</span><span>${moneyMarkup(l.sum)}</span></div>`).join('')}
+  <div class="totals"><span>الشحن</span><span>${cart.shipping() ? moneyMarkup(cart.shipping()) : 'مجاني'}</span></div>
+  <div class="totals big"><span>الإجمالي</span><span>${moneyMarkup(cart.total())}</span></div>`;
 
 const toLatin = (v) => v
   .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x660))

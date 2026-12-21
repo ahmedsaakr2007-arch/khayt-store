@@ -1,6 +1,6 @@
 import { PRODUCTS } from './data.js';
 import { mount, toast, card, bindCards, promiseList, svg } from './ui.js';
-import { product, money, num, cart, favs, stockOf, totalStock } from './store.js';
+import { product, moneyMarkup, discountMarkup, num, cart, favs, stockOf, totalStock } from './store.js';
 
 const I = {
   bag: '<path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
@@ -80,7 +80,7 @@ function infoHTML() {
       <span>${num(p.rating.toFixed(1)).replace('.', '٫')}</span><i>· ${num(p.reviews)} تقييم</i>
     </div>
 
-    <div class="price"><b>${money(p.price)}</b>${p.compare ? `<s>${money(p.compare)}</s><em>−${num(off)}٪</em>` : ''}</div>
+    <div class="price"><b>${moneyMarkup(p.price)}</b>${p.compare ? `<s>${moneyMarkup(p.compare)}</s><em class="discount" dir="rtl">${discountMarkup(off)}</em>` : ''}</div>
     <p class="vat">شامل الضريبة</p>
 
     <div class="opt">
@@ -137,7 +137,7 @@ function relatedHTML() {
 
 function stickyHTML() {
   return `
-  <div class="p"><b>${money(p.price)}</b><span>${color().name} · ${p.type === 'bag' ? 'مقاس واحد' : size}${stock() > 0 && stock() <= 3 ? ' · آخر ' + num(stock()) + ' قطع' : ''}</span></div>
+  <div class="p"><b>${moneyMarkup(p.price)}</b><span>${color().name} · ${p.type === 'bag' ? 'مقاس واحد' : size}${stock() > 0 && stock() <= 3 ? ' · آخر ' + num(stock()) + ' قطع' : ''}</span></div>
   <button data-add-sticky ${totalStock(p) === 0 ? 'disabled' : ''}>أضف للسلة</button>`;
 }
 
