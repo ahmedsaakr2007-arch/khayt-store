@@ -125,6 +125,7 @@ export function mount(active = '') {
   if (!t) document.body.insertAdjacentHTML('beforeend', `<div class="toast" data-toast>${svg(I.check)}<span></span></div>`);
   bindDrawer();
   bindMusic();
+  bindHeaderScroll();
   onChange(refreshBadge);
   refreshBadge();
   arabize();
@@ -136,6 +137,38 @@ function refreshBadge() {
   const n = cart.count();
   b.textContent = num(n);
   b.hidden = n === 0;
+}
+
+function bindHeaderScroll() {
+  const hdr = document.querySelector('.hdr');
+  if (!hdr) return;
+  let last = window.pageYOffset || 0;
+  let acc = 0;
+  let tick = false;
+  window.addEventListener('scroll', () => {
+    if (tick) return;
+    tick = true;
+    requestAnimationFrame(() => {
+      const y = window.pageYOffset || 0;
+      const dy = y - last;
+      if (y < 8) {
+        acc = 0;
+        hdr.classList.remove('is-hidden');
+      } else {
+        if ((dy > 0 && acc < 0) || (dy < 0 && acc > 0)) acc = 0;
+        acc += dy;
+        if (acc > 10) {
+          hdr.classList.add('is-hidden');
+          acc = 10;
+        } else if (acc < -8) {
+          hdr.classList.remove('is-hidden');
+          acc = -8;
+        }
+      }
+      last = y;
+      tick = false;
+    });
+  }, { passive: true });
 }
 
 function bindDrawer() {
