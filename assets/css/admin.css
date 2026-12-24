@@ -7,7 +7,7 @@ body{background:#FFFFFF}
 .login{padding:40px 0}
 .login h1{font-family:var(--display);font-size:22px;font-weight:600;margin-bottom:6px}
 .login p{font-size:12.5px;color:var(--ink-2);margin-bottom:22px}
-.banner{background:#F1F0EC;border:1px solid #DFDDD7;color:#4A4740;font-size:11px;line-height:1.7;padding:10px 12px;border-radius:3px;margin-bottom:16px}
+.banner{background:#F1F1F1;border:1px solid #DFDFDF;color:#4A4740;font-size:11px;line-height:1.7;padding:10px 12px;border-radius:3px;margin-bottom:16px}
 .tabs2{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
 .tabs2 button{white-space:normal;font-size:12.5px;padding:8px 14px;border:1px solid var(--line);border-radius:20px;background:#fff}
 .tabs2 button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
@@ -31,7 +31,7 @@ body{background:#FFFFFF}
 .row .acts .call svg{stroke:#fff}
 .st{font-size:11px;padding:3px 8px;border-radius:2px;background:var(--bone);color:var(--ink-2);display:inline-block;margin-top:3px}
 .st.new{background:#E8F1E6;color:#3B6B33}
-.st.done{background:#EFEEEB;color:#55514B}
+.st.done{background:#EFEFEF;color:#55514B}
 .f{margin-bottom:12px}
 .f label{display:block;font-size:11px;color:var(--ink-2);margin-bottom:5px}
 .f input,.f select,.f textarea{width:100%;height:42px;border:1px solid var(--line);border-radius:3px;background:#fff;padding:0 10px;font-size:13px}
