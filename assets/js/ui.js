@@ -142,6 +142,10 @@ function refreshBadge() {
 function bindHeaderScroll() {
   const hdr = document.querySelector('.hdr');
   if (!hdr) return;
+  /* the bar is fixed, so its height has to be held in the flow */
+  const setH = () => document.documentElement.style.setProperty('--hdr-h', hdr.offsetHeight + 'px');
+  setH();
+  window.addEventListener('resize', setH, { passive: true });
   let last = window.pageYOffset || 0;
   let acc = 0;
   let tick = false;
