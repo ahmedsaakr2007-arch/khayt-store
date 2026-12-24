@@ -296,3 +296,7 @@ a.logo{padding-top:8px;padding-bottom:8px}
 .card h3{font-size:14px}
 
 @keyframes sidein{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+
+.sheet .panel{box-shadow:24px 0 60px -40px rgba(0,0,0,.55)}
+.sheet .panel .fopts{display:grid;gap:0;flex-wrap:nowrap}
+.sheet .panel .fopt{display:flex;align-items:center;height:auto;min-height:52px;width:100%;padding:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;font-size:15px}
