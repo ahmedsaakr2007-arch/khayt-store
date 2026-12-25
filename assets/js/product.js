@@ -13,7 +13,7 @@ const I = {
    directory down (/p/<id>.html) has to prefix them, or every photo 404s. */
 const SRC = (u) => /^(https?:|data:)/.test(u) ? u : u.replace(/^\//, '');
 const id = new URLSearchParams(location.search).get('id')
-  || (location.pathname.match(/\/p\/([a-z0-9-]+)\.html$/i) || [])[1];
+  || (location.pathname.match(/\/p\/([a-z0-9-]+)(?:\.html)?$/i) || [])[1];
 /* an unknown or stale id must never render a different product: send the reader to the shop. */
 const p = product(id);
 if (!p) {
