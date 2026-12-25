@@ -9,7 +9,8 @@ const I = {
   star: '<path d="m12 3 2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8L12 3Z"/>'
 };
 
-const id = new URLSearchParams(location.search).get('id');
+const id = new URLSearchParams(location.search).get('id')
+  || (location.pathname.match(/\/p\/([a-z0-9-]+)\.html$/i) || [])[1];
 const p = product(id) || PRODUCTS.find((x) => x.type === 'garment') || PRODUCTS[0];
 
 let ci = 0;
