@@ -14,7 +14,12 @@ const I = {
 const SRC = (u) => /^(https?:|data:)/.test(u) ? u : u.replace(/^\//, '');
 const id = new URLSearchParams(location.search).get('id')
   || (location.pathname.match(/\/p\/([a-z0-9-]+)\.html$/i) || [])[1];
-const p = product(id) || PRODUCTS.find((x) => x.type === 'garment') || PRODUCTS[0];
+/* an unknown or stale id must never render a different product: send the reader to the shop. */
+const p = product(id);
+if (!p) {
+  location.replace('shop.html');
+  throw new Error('unknown product id: ' + id);
+}
 
 let ci = 0;
 let mi = 0;

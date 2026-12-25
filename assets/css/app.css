@@ -301,3 +301,15 @@ a.logo{padding-top:8px;padding-bottom:8px}
 .sheet .panel{box-shadow:24px 0 60px -40px rgba(0,0,0,.55)}
 .sheet .panel .fopts{display:grid;gap:0;flex-wrap:nowrap}
 .sheet .panel .fopt{display:flex;align-items:center;height:auto;min-height:52px;width:100%;padding:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;font-size:15px}
+
+/* product page on desktop: the photo must not eat the first screen, and the
+   title, price and buy controls belong beside it, not a full screen below it. */
+@media (min-width:900px){
+  [data-product]{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:44px;row-gap:0;align-items:start;max-width:1180px;margin:0 auto;padding:0 28px}
+  [data-product] .gallery{grid-column:1}
+  [data-product] .info{grid-column:2;padding:6px 0 0}
+  [data-product] .related{grid-column:1/-1;margin-top:46px}
+  .stage{height:min(70vh,560px)}
+  .stage img,.stage video{height:100%;aspect-ratio:auto;object-position:center}
+  .thumbs{padding-left:0;padding-right:0}
+}
