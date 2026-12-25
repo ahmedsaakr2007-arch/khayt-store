@@ -312,4 +312,8 @@ a.logo{padding-top:8px;padding-bottom:8px}
   .stage{height:min(70vh,560px)}
   .stage img,.stage video{height:100%;aspect-ratio:auto;object-position:center}
   .thumbs{padding-left:0;padding-right:0}
+  /* the buy controls are already beside the photo on desktop, so the fixed
+     add-to-cart bar only repeats them over the page. Phones keep it. */
+  .sticky{display:none}
+  body.has-sticky{padding-bottom:20px}
 }
