@@ -9,6 +9,9 @@ const I = {
   star: '<path d="m12 3 2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8L12 3Z"/>'
 };
 
+/* media paths in the catalogue are written from the site root; a product page one
+   directory down (/p/<id>.html) has to prefix them, or every photo 404s. */
+const SRC = (u) => /^(https?:|data:|\/)/.test(u) ? u : ((location.pathname.indexOf('/p/') > -1 ? '../' : '') + u);
 const id = new URLSearchParams(location.search).get('id')
   || (location.pathname.match(/\/p\/([a-z0-9-]+)\.html$/i) || [])[1];
 const p = product(id) || PRODUCTS.find((x) => x.type === 'garment') || PRODUCTS[0];
@@ -29,8 +32,8 @@ const off = p.compare ? Math.round((1 - p.price / p.compare) * 100) : 0;
 function galleryHTML() {
   const m = media()[mi];
   const stage = m.t === 'vid'
-    ? `<video src="${m.src}" autoplay muted loop playsinline poster="${media()[0].src}"></video>`
-    : `<img src="${m.src}" alt="${p.name} — ${color().name}">`;
+    ? `<video src="${SRC(m.src)}" autoplay muted loop playsinline poster="${SRC(media()[0].src)}"></video>`
+    : `<img src="${SRC(m.src)}" alt="${p.name} — ${color().name}">`;
   return `
   <section class="gallery">
     <div class="stage">
@@ -42,8 +45,8 @@ function galleryHTML() {
       ${media().map((x, i) => `
         <button class="${i === mi ? 'on' : ''}" data-mi="${i}" aria-label="صورة ${num(i + 1)}">
           ${x.t === 'vid'
-            ? `<img src="${media()[0].src}" alt=""><span class="play"><svg viewBox="0 0 24 24"><path d="M9 7.5 17 12l-8 4.5Z"/></svg></span>`
-            : `<img src="${x.src}" alt="">`}
+            ? `<img src="${SRC(media()[0].src)}" alt=""><span class="play"><svg viewBox="0 0 24 24"><path d="M9 7.5 17 12l-8 4.5Z"/></svg></span>`
+            : `<img src="${SRC(x.src)}" alt="">`}
         </button>`).join('')}
     </div>
   </section>`;
