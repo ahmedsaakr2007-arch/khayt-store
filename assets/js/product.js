@@ -11,7 +11,7 @@ const I = {
 
 /* media paths in the catalogue are written from the site root; a product page one
    directory down (/p/<id>.html) has to prefix them, or every photo 404s. */
-const SRC = (u) => /^(https?:|data:|\/)/.test(u) ? u : ((location.pathname.indexOf('/p/') > -1 ? '../' : '') + u);
+const SRC = (u) => /^(https?:|data:)/.test(u) ? u : u.replace(/^\//, '');
 const id = new URLSearchParams(location.search).get('id')
   || (location.pathname.match(/\/p\/([a-z0-9-]+)\.html$/i) || [])[1];
 const p = product(id) || PRODUCTS.find((x) => x.type === 'garment') || PRODUCTS[0];
